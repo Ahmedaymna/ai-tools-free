@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أدوات الذكاء الاصطناعي المجانية | AI Tools Free</title>
+  <meta name="description" content="أدوات ذكاء اصطناعي مجانية: إعادة صياغة، تلخيص، ترجمة، كتابة احترافية — كل ما تحتاجه في مكان واحد" />
+
+  <!-- Google AdSense — ضع كود AdSense هنا بعد الموافقة -->
+  <!-- <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-XXXXXXXXXXXXXXXX" crossorigin="anonymous"></script> -->
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:       #070B14;
+      --surface:  #0E1525;
+      --border:   #1C2A44;
+      --cyan:     #00C8FF;
+      --gold:     #F5A623;
+      --text:     #E8EDF5;
+      --muted:    #6B7A99;
+      --radius:   14px;
+      --font:     'Cairo', system-ui, sans-serif;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font);
+      min-height: 100vh;
+      line-height: 1.6;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(7,11,20,.85);
+      backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--border);
+      padding: 0 24px;
+      display: flex; align-items: center; justify-content: space-between;
+      height: 60px;
+    }
+    .logo { font-size: 1.25rem; font-weight: 900; color: var(--cyan); letter-spacing: -0.5px; }
+    .logo span { color: var(--gold); }
+    nav a {
+      color: var(--muted); text-decoration: none; font-size: .9rem;
+      transition: color .2s;
+    }
+    nav a:hover { color: var(--cyan); }
+    .nav-links { display: flex; gap: 24px; }
+
+    /* ── HERO ── */
+    .hero {
+      text-align: center;
+      padding: 80px 24px 60px;
+      position: relative; overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 50% at 50% -10%, rgba(0,200,255,.12), transparent);
+      pointer-events: none;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(0,200,255,.1);
+      border: 1px solid rgba(0,200,255,.3);
+      color: var(--cyan);
+      border-radius: 999px;
+      padding: 4px 16px;
+      font-size: .8rem; font-weight: 600;
+      margin-bottom: 20px;
+    }
+    h1 {
+      font-size: clamp(2rem, 5vw, 3.4rem);
+      font-weight: 900;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+    h1 em { font-style: normal; color: var(--cyan); }
+    .hero p {
+      color: var(--muted);
+      font-size: 1.1rem;
+      max-width: 560px; margin: 0 auto 32px;
+    }
+    .hero-cta {
+      display: inline-block;
+      background: var(--cyan);
+      color: #070B14;
+      font-weight: 700; font-size: 1rem;
+      padding: 13px 32px;
+      border-radius: 999px;
+      text-decoration: none;
+      transition: opacity .2s, transform .2s;
+    }
+    .hero-cta:hover { opacity: .9; transform: translateY(-2px); }
+
+    /* ── AD SLOT ── */
+    .ad-banner {
+      max-width: 900px; margin: 0 auto 20px;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 12px; text-align: center;
+      color: var(--muted); font-size: .8rem;
+    }
+
+    /* ── API KEY SETUP ── */
+    .setup-section {
+      max-width: 700px; margin: 0 auto 48px;
+      padding: 0 24px;
+    }
+    .setup-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+    }
+    .setup-card h3 { margin-bottom: 8px; font-size: 1rem; }
+    .setup-card p  { color: var(--muted); font-size: .85rem; margin-bottom: 14px; }
+    .key-row { display: flex; gap: 10px; }
+    .key-row input {
+      flex: 1;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 14px;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: .9rem;
+      outline: none;
+      transition: border-color .2s;
+    }
+    .key-row input:focus { border-color: var(--cyan); }
+    .btn {
+      background: var(--cyan);
+      color: #070B14;
+      border: none;
+      border-radius: 8px;
+      padding: 10px 20px;
+      font-weight: 700;
+      font-size: .9rem;
+      cursor: pointer;
+      font-family: var(--font);
+      transition: opacity .2s;
+      white-space: nowrap;
+    }
+    .btn:hover { opacity: .85; }
+    .btn.secondary {
+      background: transparent;
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .status-dot {
+      display: inline-block; width: 8px; height: 8px;
+      border-radius: 50%; margin-left: 6px;
+    }
+    .dot-on  { background: #22c55e; box-shadow: 0 0 6px #22c55e; }
+    .dot-off { background: var(--muted); }
+
+    /* ── TOOLS GRID ── */
+    .tools-section { max-width: 1100px; margin: 0 auto; padding: 0 24px 80px; }
+    .section-title {
+      font-size: 1.5rem; font-weight: 800;
+      margin-bottom: 28px; text-align: center;
+    }
+    .tools-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    /* ── TOOL CARD ── */
+    .tool-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px;
+      transition: border-color .25s, transform .25s;
+      position: relative; overflow: hidden;
+    }
+    .tool-card::after {
+      content: '';
+      position: absolute; inset: 0;
+      border-radius: var(--radius);
+      background: linear-gradient(135deg, rgba(0,200,255,.05), transparent);
+      opacity: 0; transition: opacity .3s;
+      pointer-events: none;
+    }
+    .tool-card:hover { border-color: rgba(0,200,255,.4); transform: translateY(-3px); }
+    .tool-card:hover::after { opacity: 1; }
+
+    .tool-icon {
+      font-size: 1.8rem; margin-bottom: 10px; display: block;
+    }
+    .tool-title { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; }
+    .tool-desc  { color: var(--muted); font-size: .85rem; margin-bottom: 16px; }
+
+    textarea {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: .88rem;
+      resize: vertical;
+      min-height: 90px;
+      outline: none;
+      transition: border-color .2s;
+      margin-bottom: 10px;
+    }
+    textarea:focus { border-color: var(--cyan); }
+    textarea::placeholder { color: var(--muted); }
+
+    select {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      color: var(--text);
+      font-family: var(--font);
+      font-size: .88rem;
+      outline: none;
+      margin-bottom: 10px;
+      width: 100%;
+      cursor: pointer;
+    }
+
+    .card-actions { display: flex; gap: 8px; }
+    .card-actions .btn { flex: 1; }
+
+    .result-box {
+      margin-top: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px;
+      font-size: .88rem;
+      color: var(--text);
+      display: none;
+      position: relative;
+      min-height: 60px;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+    .result-box.visible { display: block; }
+    .copy-btn {
+      position: absolute; top: 8px; left: 8px;
+      background: var(--border);
+      border: none; border-radius: 6px;
+      padding: 3px 10px; font-size: .75rem;
+      color: var(--text); cursor: pointer;
+      font-family: var(--font);
+    }
+    .copy-btn:hover { background: var(--cyan); color: #070B14; }
+
+    .spinner {
+      display: inline-block; width: 16px; height: 16px;
+      border: 2px solid rgba(0,200,255,.3);
+      border-top-color: var(--cyan);
+      border-radius: 50%;
+      animation: spin .7s linear infinite;
+      vertical-align: middle; margin-left: 6px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 24px;
+      text-align: center;
+      color: var(--muted);
+      font-size: .85rem;
+    }
+    footer a { color: var(--cyan); text-decoration: none; }
+
+    @media (max-width: 600px) {
+      .nav-links { display: none; }
+      .tools-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">أدوات<span>AI</span></div>
+  <div class="nav-links">
+    <a href="#tools">الأدوات</a>
+    <a href="#setup">الإعداد</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="badge">✦ مجاني 100% · بدون تسجيل</div>
+  <h1>أدوات <em>ذكاء اصطناعي</em><br/>في متناول يدك</h1>
+  <p>إعادة صياغة، تلخيص، ترجمة، كتابة احترافية — كل ما تحتاجه في صفحة واحدة</p>
+  <a class="hero-cta" href="#tools">ابدأ الآن مجاناً ↓</a>
+</section>
+
+<!-- AD BANNER TOP -->
+<div class="ad-banner" style="max-width:900px;margin:0 auto 32px;padding:0 24px;">
+  <div style="background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);padding:40px;color:var(--muted);">
+    📢 مساحة إعلانية — Google AdSense
+  </div>
+</div>
+
+<!-- API KEY SETUP -->
+<section class="setup-section" id="setup">
+  <div class="setup-card">
+    <h3>🔑 إعداد مفتاح API
+      <span class="status-dot dot-off" id="statusDot"></span>
+      <span id="statusText" style="font-size:.8rem;color:var(--muted);">غير متصل</span>
+    </h3>
+    <p>أدخل مفتاح Anthropic API الخاص بك — يُحفظ في متصفحك فقط ولا يُرسل لأي خادم.</p>
+    <div class="key-row">
+      <input type="password" id="apiKeyInput" placeholder="sk-ant-..." />
+      <button class="btn" onclick="saveKey()">حفظ</button>
+      <button class="btn secondary" onclick="clearKey()">مسح</button>
+    </div>
+    <p style="margin-top:10px;">
+      للحصول على مفتاح مجاني: <a href="https://console.anthropic.com" target="_blank" style="color:var(--cyan);">console.anthropic.com</a>
+    </p>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section class="tools-section" id="tools">
+  <div class="section-title">🛠 الأدوات المتاحة</div>
+  <div class="tools-grid">
+
+    <!-- 1. إعادة الصياغة -->
+    <div class="tool-card">
+      <span class="tool-icon">✍️</span>
+      <div class="tool-title">إعادة الصياغة</div>
+      <div class="tool-desc">أعد كتابة أي نص بأسلوب احترافي أو مبسّط أو إبداعي</div>
+      <textarea id="rephrase-in" placeholder="ألصق النص هنا..."></textarea>
+      <select id="rephrase-style">
+        <option value="احترافي">أسلوب احترافي</option>
+        <option value="مبسط">أسلوب مبسّط</option>
+        <option value="إبداعي">أسلوب إبداعي</option>
+        <option value="رسمي">أسلوب رسمي</option>
+      </select>
+      <div class="card-actions">
+        <button class="btn" onclick="runTool('rephrase')">إعادة صياغة</button>
+      </div>
+      <div class="result-box" id="rephrase-out">
+        <button class="copy-btn" onclick="copyResult('rephrase-out')">نسخ</button>
+      </div>
+    </div>
+
+    <!-- 2. التلخيص -->
+    <div class="tool-card">
+      <span class="tool-icon">📝</span>
+      <div class="tool-title">تلخيص النصوص</div>
+      <div class="tool-desc">لخّص أي مقال أو نص بنقاط واضحة وموجزة</div>
+      <textarea id="summarize-in" placeholder="ألصق المقال أو النص..."></textarea>
+      <select id="summarize-style">
+        <option value="نقاط">نقاط مرتبة</option>
+        <option value="فقرة">فقرة واحدة</option>
+        <option value="جمل">جُمل مختصرة</option>
+      </select>
+      <div class="card-actions">
+        <button class="btn" onclick="runTool('summarize')">تلخيص</button>
+      </div>
+      <div class="result-box" id="summarize-out">
+        <button class="copy-btn" onclick="copyResult('summarize-out')">نسخ</button>
+      </div>
+    </div>
+
+    <!-- 3. الترجمة -->
+    <div class="tool-card">
+      <span class="tool-icon">🌐</span>
+      <div class="tool-title">ترجمة ذكية</div>
+      <div class="tool-desc">ترجمة دقيقة تحافظ على المعنى والأسلوب الأصلي</div>
+      <textarea id="translate-in" placeholder="اكتب النص للترجمة..."></textarea>
+      <select id="translate-lang">
+        <option value="العربية">إلى العربية</option>
+        <option value="الإنجليزية">إلى الإنجليزية</option>
+        <option value="الفرنسية">إلى الفرنسية</option>
+        <option value="الألمانية">إلى الألمانية</option>
+        <option value="الإسبانية">إلى الإسبانية</option>
+        <option value="التركية">إلى التركية</option>
+      </select>
+      <div class="card-actions">
+        <button class="btn" onclick="runTool('translate')">ترجمة</button>
+      </div>
+      <div class="result-box" id="translate-out">
+        <button class="copy-btn" onclick="copyResult('translate-out')">نسخ</button>
+      </div>
+    </div>
+
+    <!-- 4. رسائل احترافية -->
+    <div class="tool-card">
+      <span class="tool-icon">📧</span>
+      <div class="tool-title">كاتب الرسائل</div>
+      <div class="tool-desc">اكتب رسائل بريد أو واتساب احترافية بنبرة مناسبة</div>
+      <textarea id="email-in" placeholder="صف موضوع الرسالة مثلاً: أطلب إجازة من مديري لمدة 3 أيام..."></textarea>
+      <select id="email-type">
+        <option value="بريد إلكتروني رسمي">بريد رسمي</option>
+        <option value="رسالة واتساب">رسالة واتساب</option>
+        <option value="رسالة شكر">رسالة شكر</option>
+        <option value="رسالة اعتذار">رسالة اعتذار</option>
+      </select>
+      <div class="card-actions">
+        <button class="btn" onclick="runTool('email')">كتابة الرسالة</button>
+      </div>
+      <div class="result-box" id="email-out">
+        <button class="copy-btn" onclick="copyResult('email-out')">نسخ</button>
+      </div>
+    </div>
+
+    <!-- 5. أفكار المحتوى -->
+    <div class="tool-card">
+      <span class="tool-icon">💡</span>
+      <div class="tool-title">مولّد الأفكار</div>
+      <div class="tool-desc">احصل على أفكار محتوى لمنصاتك بضغطة واحدة</div>
+      <textarea id="ideas-in" placeholder="مثلاً: أفكار لحساب تيك توك عن الطبخ السعودي"></textarea>
+      <select id="ideas-count">
+        <option value="5">5 أفكار</option>
+        <option value="10">10 أفكار</option>
+        <option value="15">15 فكرة</option>
+      </select>
+      <div class="card-actions">
+        <button class="btn" onclick="runTool('ideas')">توليد الأفكار</button>
+      </div>
+      <div class="result-box" id="ideas-out">
+        <button class="copy-btn" onclick="copyResult('ideas-out')">نسخ</button>
+      </div>
+    </div>
+
+    <!-- 6. تصحيح النصوص -->
+    <div class="tool-card">
+      <span class="tool-icon">🔍</span>
+      <div class="tool-title">تصحيح الأخطاء</div>
+      <div class="tool-desc">صحّح الأخطاء الإملائية والنحوية وحسّن الأسلوب</div>
+      <textarea id="correct-in" placeholder="ألصق النص لتصحيحه..."></textarea>
+      <div class="card-actions">
+        <button class="btn" onclick="runTool('correct')">تصحيح</button>
+      </div>
+      <div class="result-box" id="correct-out">
+        <button class="copy-btn" onclick="copyResult('correct-out')">نسخ</button>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- AD BANNER BOTTOM -->
+<div style="max-width:900px;margin:0 auto 40px;padding:0 24px;">
+  <div style="background:var(--surface);border:1px dashed var(--border);border-radius:var(--radius);padding:40px;text-align:center;color:var(--muted);">
+    📢 مساحة إعلانية — Google AdSense
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <p>صُنع بـ ❤️ · أدوات AI المجانية &nbsp;|&nbsp; <a href="#">سياسة الخصوصية</a></p>
+</footer>
+
+<script>
+  // ── API KEY ──
+  function saveKey() {
+    const k = document.getElementById('apiKeyInput').value.trim();
+    if (!k.startsWith('sk-')) return alert('مفتاح غير صحيح. يجب أن يبدأ بـ sk-');
+    localStorage.setItem('anthro_key', k);
+    updateStatus(true);
+    document.getElementById('apiKeyInput').value = '';
+    alert('✅ تم حفظ المفتاح!');
+  }
+  function clearKey() {
+    localStorage.removeItem('anthro_key');
+    updateStatus(false);
+  }
+  function updateStatus(on) {
+    document.getElementById('statusDot').className = 'status-dot ' + (on ? 'dot-on' : 'dot-off');
+    document.getElementById('statusText').textContent = on ? 'متصل ✓' : 'غير متصل';
+  }
+  window.addEventListener('load', () => {
+    updateStatus(!!localStorage.getItem('anthro_key'));
+  });
+
+  // ── PROMPTS ──
+  function buildPrompt(tool, inputId) {
+    const text = document.getElementById(inputId).value.trim();
+    if (!text) return null;
+    switch(tool) {
+      case 'rephrase': {
+        const style = document.getElementById('rephrase-style').value;
+        return `أعد صياغة النص التالي بأسلوب ${style}. أعطني النص المُعاد صياغته فقط بدون مقدمات:\n\n${text}`;
+      }
+      case 'summarize': {
+        const style = document.getElementById('summarize-style').value;
+        return `لخّص النص التالي على شكل ${style}. أعطني الملخص فقط بدون مقدمات:\n\n${text}`;
+      }
+      case 'translate': {
+        const lang = document.getElementById('translate-lang').value;
+        return `ترجم النص التالي إلى ${lang}. أعطني الترجمة فقط بدون مقدمات:\n\n${text}`;
+      }
+      case 'email': {
+        const type = document.getElementById('email-type').value;
+        return `اكتب ${type} احترافي بناءً على الموضوع التالي. أعطني الرسالة فقط بدون مقدمات:\n\n${text}`;
+      }
+      case 'ideas': {
+        const count = document.getElementById('ideas-count').value;
+        return `أعطني ${count} أفكار محتوى مبتكرة لـ: ${text}\nاكتب كل فكرة في سطر منفصل مرقّمة.`;
+      }
+      case 'correct':
+        return `صحّح الأخطاء الإملائية والنحوية في النص التالي وحسّن الأسلوب إذا لزم. أعطني النص المُصحَّح فقط:\n\n${text}`;
+    }
+  }
+
+  // ── CALL API ──
+  async function runTool(tool) {
+    const key = localStorage.getItem('anthro_key');
+    if (!key) return alert('⚠️ أدخل مفتاح API أولاً في قسم الإعداد أعلاه.');
+
+    const inputId  = tool + '-in';
+    const outputId = tool + '-out';
+    const prompt   = buildPrompt(tool, inputId);
+    if (!prompt) return alert('أدخل نصاً أولاً.');
+
+    const outBox = document.getElementById(outputId);
+    outBox.innerHTML = '<span class="spinner"></span> جارٍ التحليل...';
+    outBox.classList.add('visible');
+
+    try {
+      const res = await fetch('https://api.anthropic.com/v1/messages', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-api-key': key,
+          'anthropic-version': '2023-06-01',
+          'anthropic-dangerous-direct-browser-calls': 'true'
+        },
+        body: JSON.stringify({
+          model: 'claude-haiku-4-5-20251001',
+          max_tokens: 800,
+          messages: [{ role: 'user', content: prompt }]
+        })
+      });
+
+      const data = await res.json();
+      if (data.error) throw new Error(data.error.message);
+
+      const result = data.content?.[0]?.text || 'لم يتم الحصول على نتيجة.';
+      outBox.innerHTML = `<button class="copy-btn" onclick="copyResult('${outputId}')">نسخ</button>${result}`;
+    } catch (err) {
+      outBox.innerHTML = `<span style="color:#f87171;">❌ خطأ: ${err.message}</span>`;
+    }
+  }
+
+  // ── COPY ──
+  function copyResult(id) {
+    const box = document.getElementById(id);
+    const btn = box.querySelector('.copy-btn');
+    const text = box.innerText.replace('نسخ', '').trim();
+    navigator.clipboard.writeText(text).then(() => {
+      btn.textContent = '✓ تم النسخ';
+      setTimeout(() => btn.textContent = 'نسخ', 2000);
+    });
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,40 @@
+name: Deploy to GitHub Pages
+
+on:
+  push:
+    branches:
+      - main   # يُنفَّذ عند كل push على branch الرئيسي
+  workflow_dispatch: # يسمح بالتشغيل اليدوي من GitHub
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: "pages"
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 📥 تنزيل الكود
+        uses: actions/checkout@v4
+
+      - name: ⚙️ إعداد GitHub Pages
+        uses: actions/configure-pages@v5
+
+      - name: 📦 رفع الملفات
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: '.'   # يرفع كل الملفات في المستودع
+
+      - name: 🚀 النشر على GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
